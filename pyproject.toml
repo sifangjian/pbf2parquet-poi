@@ -1,0 +1,11 @@
+[project]
+name = "poi-download"
+version = "0.1.0"
+description = "Add your description here"
+readme = "README.md"
+requires-python = ">=3.11"
+dependencies = [
+    "osmium>=4.3.1",
+    "pandas>=3.0.3",
+    "pyarrow>=24.0.0",
+]
