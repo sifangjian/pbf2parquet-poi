@@ -36,6 +36,9 @@ PLACES_SCHEMA = pa.schema([
     pa.field('addr_postcode', pa.string()),
     pa.field('addr_country', pa.string()),
     pa.field('addr_state', pa.string()),
+    pa.field('phone', pa.string()),
+    pa.field('website', pa.string()),
+    pa.field('email', pa.string()),
     pa.field('tags', pa.string()),
 ])
 
@@ -101,6 +104,9 @@ class PlacesHandler(osmium.SimpleHandler):
             'addr_postcode': tags_dict.get('addr:postcode'),
             'addr_country': tags_dict.get('addr:country'),
             'addr_state': tags_dict.get('addr:state'),
+            'phone': tags_dict.get('phone') or tags_dict.get('contact:phone'),
+            'website': tags_dict.get('website') or tags_dict.get('contact:website'),
+            'email': tags_dict.get('email') or tags_dict.get('contact:email'),
             'tags': json.dumps(tags_dict, ensure_ascii=False),
         }
 

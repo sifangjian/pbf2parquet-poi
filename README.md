@@ -57,11 +57,11 @@ uv run python main.py --verify --output output
 
 ### 3. 命令行参数
 
-| 参数 | 说明 | 默认值 |
-|------|------|--------|
-| `--input` | 输入的OSM PBF文件路径 | 必填（除非使用--verify） |
-| `--output` | 输出目录 | `output` |
-| `--verify` | 验证输出文件 | False |
+| 参数       | 说明                  | 默认值                   |
+| ---------- | --------------------- | ------------------------ |
+| `--input`  | 输入的OSM PBF文件路径 | 必填（除非使用--verify） |
+| `--output` | 输出目录              | `output`                 |
+| `--verify` | 验证输出文件          | False                    |
 
 ## 输出文件
 
@@ -71,33 +71,36 @@ uv run python main.py --verify --output output
 
 POI数据主表，包含以下字段：
 
-| 字段 | 类型 | 说明 |
-|------|------|------|
-| osm_id | int64 | OSM元素ID |
-| osm_type | string | 元素类型（node/way/relation） |
-| name | string | POI名称 |
-| name_en | string | 英文名称 |
-| latitude | float64 | 纬度 |
-| longitude | float64 | 经度 |
-| category | string | 主分类 |
-| subcategory | string | 子分类 |
-| addr_street | string | 街道地址 |
-| addr_housenumber | string | 门牌号 |
-| addr_city | string | 城市 |
-| addr_postcode | string | 邮编 |
-| addr_country | string | 国家 |
-| addr_state | string | 省/州 |
-| tags | string | 完整标签（JSON格式） |
+| 字段             | 类型    | 说明                          |
+| ---------------- | ------- | ----------------------------- |
+| osm_id           | int64   | OSM元素ID                     |
+| osm_type         | string  | 元素类型（node/way/relation） |
+| name             | string  | POI名称                       |
+| name_en          | string  | 英文名称                      |
+| latitude         | float64 | 纬度                          |
+| longitude        | float64 | 经度                          |
+| category         | string  | 主分类                        |
+| subcategory      | string  | 子分类                        |
+| addr_street      | string  | 街道地址                      |
+| addr_housenumber | string  | 门牌号                        |
+| addr_city        | string  | 城市                          |
+| addr_postcode    | string  | 邮编                          |
+| addr_country     | string  | 国家                          |
+| addr_state       | string  | 省/州                         |
+| phone            | string  | 电话号码                      |
+| website          | string  | 网站                          |
+| email            | string  | 电子邮件                      |
+| tags             | string  | 完整标签（JSON格式）          |
 
 ### category.parquet
 
 分类统计表，包含以下字段：
 
-| 字段 | 类型 | 说明 |
-|------|------|------|
-| category | string | 主分类 |
-| subcategory | string | 子分类 |
-| count | int64 | 该分类下的POI数量 |
+| 字段        | 类型   | 说明              |
+| ----------- | ------ | ----------------- |
+| category    | string | 主分类            |
+| subcategory | string | 子分类            |
+| count       | int64  | 该分类下的POI数量 |
 
 ## 数据验证
 
@@ -109,6 +112,7 @@ POI数据主表，包含以下字段：
 4. **Tags JSON有效性** - 验证tags字段为有效JSON
 5. **分类一致性检查** - 验证places表与category表的统计数据一致
 6. **坐标覆盖率检查** - 统计有效坐标的覆盖率
+7. **联系方式字段检查** - 验证phone、website、email列存在，并统计覆盖率
 
 ## 分类优先级
 

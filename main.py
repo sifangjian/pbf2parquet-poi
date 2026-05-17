@@ -9,7 +9,7 @@ from convert import convert
 
 def verify_output(output_dir, total_count=None):
     checks_passed = 0
-    checks_total = 6
+    checks_total = 8
 
     places_path = os.path.join(output_dir, 'places.parquet')
     category_path = os.path.join(output_dir, 'category.parquet')
@@ -88,6 +88,24 @@ def verify_output(output_dir, total_count=None):
     coord_count = places_df[places_df['latitude'].notnull() & places_df['longitude'].notnull()].shape[0]
     coord_pct = (coord_count / len(places_df)) * 100 if len(places_df) > 0 else 0
     print(f"PASS: Coordinate coverage ({coord_count}/{len(places_df)}, {coord_pct:.1f}%)")
+    checks_passed += 1
+
+    column_names = places_table.schema.names
+    contact_fields = ['phone', 'website', 'email']
+    missing_fields = [f for f in contact_fields if f not in column_names]
+    if not missing_fields:
+        print("PASS: Contact fields exist")
+        checks_passed += 1
+    else:
+        print(f"FAIL: Contact fields exist (missing: {', '.join(missing_fields)})")
+
+    phone_count = places_df['phone'].notnull().sum() if 'phone' in places_df.columns else 0
+    website_count = places_df['website'].notnull().sum() if 'website' in places_df.columns else 0
+    email_count = places_df['email'].notnull().sum() if 'email' in places_df.columns else 0
+    phone_pct = (phone_count / len(places_df)) * 100 if len(places_df) > 0 else 0
+    website_pct = (website_count / len(places_df)) * 100 if len(places_df) > 0 else 0
+    email_pct = (email_count / len(places_df)) * 100 if len(places_df) > 0 else 0
+    print(f"PASS: Contact coverage (phone: {phone_count}/{len(places_df)}, {phone_pct:.1f}%, website: {website_count}/{len(places_df)}, {website_pct:.1f}%, email: {email_count}/{len(places_df)}, {email_pct:.1f}%)")
     checks_passed += 1
 
     if checks_passed == checks_total:
